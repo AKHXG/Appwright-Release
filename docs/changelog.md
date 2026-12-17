@@ -1,5 +1,7 @@
 # 版本记录
 
+- v0.7.0-checker：资源检查器接进 COMPILE（错误挡构建、警告进日志），自检改走 LiteBuildService 全流程
+
 - v0.6.0-install：端到端闭环落地（PackageInstaller 会话、失败结果翻译、主界面「自检」一键打包+安装）；主应用补品牌图标
 
 - v0.5.0-adaptive-icon：自适应图标落地（安全区前景 + 边缘主色背景），默认品牌标改矢量重绘
