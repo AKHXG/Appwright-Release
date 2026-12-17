@@ -6,19 +6,22 @@
 
 ## 下载
 
-最新版本就在本仓库的 Releases：[v0.5.0 · 自适应图标](https://github.com/AKHXG/Appwright-Release/releases/latest)
+最新版本就在本仓库的 Releases：[v0.6.0 · 安装闭环](https://github.com/AKHXG/Appwright-Release/releases/latest)
 
 | 产物 | 说明 |
 | --- | --- |
+| `appwright-ide-0.6.0-debug.apk` | **Appwright 本体**（10MB，debug 未开 R8）。装上点右下角「自检」，它会在设备上打包一个样例并调用系统安装器装上 |
 | `appwright-lite-sample.apk` | LITE 模式样例包，默认品牌图标（圆形/方圆遮罩自适应） |
 | `appwright-lite-sample-custom-icon.apk` | 同一份样例换成自定义图标，用来对比替换效果 |
 
 安装：
 
 ```bash
-adb install -r appwright-lite-sample.apk
+adb install -r appwright-ide-0.6.0-debug.apk
 # 或在平板上直接点开安装（需允许「安装未知来源应用」）
 ```
+
+装好后第一次点「自检」，系统会要求给 Appwright「安装未知应用」的授权，授权页会自己弹出来。
 
 历史版本在源码仓库的 releases 里（v0.1.0 ~ v0.4.0）。
 
@@ -35,7 +38,7 @@ adb install -r appwright-lite-sample.apk
 | 壳容器 | 37KB，R8 全开，classes.dex 3.1KB，release 构建类型 |
 | 打包 | 二进制清单改写 + ZIP 重建（STORED 4 字节对齐）+ v2 签名，全程不依赖 aapt2/apksigner |
 | 签名 | 内置调试密钥库，或导入用户 PKCS12/JKS；`apksigner verify` 外部复核通过 |
-| 安装 | 安装前置检查（签名、minSdk、ABI、同包签名冲突、结构完整性） |
+| 安装 | `PackageInstaller` 会话 + 结果翻译（12 个已知失败码各自有建议）+ 安装前置检查；端到端自检已在主界面接通 |
 | 图标 | 10 个 mipmap 密度 + 自适应图标（安全区前景、边缘主色背景），资源表零改动 |
 | 编辑器界面 | Compose 三断点布局（单栏/双栏/三栏），骨架已通 |
 
