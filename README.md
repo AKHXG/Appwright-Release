@@ -6,12 +6,12 @@
 
 ## 下载
 
-| 版本 | 产物 | 说明 |
-| --- | --- | --- |
-| [v0.5.0 · 自适应图标](https://github.com/AKHXG/Appwright/releases/tag/v0.5.0-adaptive-icon) | `appwright-lite-sample.apk` | LITE 模式样例包，默认品牌图标（圆形/方圆遮罩自适应） |
-| 同上 | `appwright-lite-sample-custom-icon.apk` | 同一份样例，换成自定义图标，用来对比替换效果 |
-| [v0.4.0 · 图标](https://github.com/AKHXG/Appwright/releases/tag/v0.4.0-icon) | 两个样例包 | 图标替换首次落地（无自适应图标） |
-| [v0.3.0 · R8 瘦身 + 用户签名](https://github.com/AKHXG/Appwright/releases/tag/v0.3.0-lite) | `appwright-lite-sample.apk` | 壳容器开 R8，构建类型转 release，支持导入自己的密钥库签名 |
+最新版本就在本仓库的 Releases：[v0.5.0 · 自适应图标](https://github.com/AKHXG/Appwright-Release/releases/latest)
+
+| 产物 | 说明 |
+| --- | --- |
+| `appwright-lite-sample.apk` | LITE 模式样例包，默认品牌图标（圆形/方圆遮罩自适应） |
+| `appwright-lite-sample-custom-icon.apk` | 同一份样例换成自定义图标，用来对比替换效果 |
 
 安装：
 
@@ -19,6 +19,8 @@
 adb install -r appwright-lite-sample.apk
 # 或在平板上直接点开安装（需允许「安装未知来源应用」）
 ```
+
+历史版本在源码仓库的 releases 里（v0.1.0 ~ v0.4.0）。
 
 ## 这些包是什么
 
